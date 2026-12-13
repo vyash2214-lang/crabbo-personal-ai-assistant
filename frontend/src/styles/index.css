@@ -1,0 +1,109 @@
+@import "tailwindcss";
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+
+html,body{height:100%;margin:0;background:#080706;color:#f3e9e4;font:15px system-ui,sans-serif}
+
+h2,.logo{font-family:'Pixelify Sans',monospace;color:#FF6900;margin:0}
+
+button,input,select{font:inherit;color:inherit;background:#15100d;border:1px solid #3a241a;border-radius:12px;min-height:44px;padding:0 12px;min-width:0}
+button{cursor:pointer}
+button:hover{border-color:#FF6900}
+.on{background:#FF6900;color:#140b07;font-weight:600}
+
+#app{display:flex;height:100%}
+nav{width:210px;flex:none;padding:16px;border-right:1px solid #2a1a12;display:flex;flex-direction:column;gap:8px;background:#080706}
+#app.shut nav{display:none}
+
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header{padding:10px;border-bottom:1px solid #2a1a12}
+
+section{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px;overflow:auto}
+#chat{overflow:hidden}
+#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px}
+
+.m{flex:none;max-width:min(85%,70ch);padding:10px 14px;border-radius:16px;background:#17110f;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.45}
+.u{align-self:flex-end;background:#3a1c0a}
+pre{background:#000;padding:10px;border-radius:8px;overflow:auto;margin:6px 0}
+small{color:#a8968d;display:block}
+small button{min-height:32px;margin-left:6px;font-size:12px}
+
+#bubble{display:flex;gap:8px;border:2px solid #FF6900;border-radius:18px;padding:8px;box-shadow:0 0 16px #ff690044}
+#msg,.grow{flex:1}
+
+#stage{align-self:flex-start;display:flex;gap:10px;align-items:center}
+#pet{background:none;border:0;padding:0;position:relative;width:132px;height:110px;display:flex;align-items:flex-end;justify-content:center}
+
+#crab{width:128px;height:96px;overflow:visible}
+#crab g{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+#fx{position:absolute;top:0;right:0;color:#FF6900;font:600 20px 'Pixelify Sans'}
+
+.shutE,.brow{display:none}
+
+#crab{--a:1;animation:bob 2.4s infinite}
+#eyes{animation:blink 4.5s infinite}
+#cl,#cr{animation:claw 3.2s infinite}
+
+@keyframes bob{50%{translate:0 calc(-4px*var(--a))}
+}
+@keyframes blink{93%{opacity:1}
+95%{opacity:0}
+}
+@keyframes claw{85%{translate:0 0}
+90%{translate:0 -3px}
+}
+
+@keyframes jump{40%{translate:0 calc(-22px*var(--a))}
+}
+@keyframes shake{25%{translate:-4px}
+75%{translate:4px}
+}
+@keyframes wave{50%{rotate:25deg}
+}
+@keyframes dance{25%{rotate:calc(-9deg*var(--a))}
+75%{rotate:calc(9deg*var(--a))}
+}
+
+.happy #crab,.celebrate #crab{animation:jump .6s 3}
+.laugh #crab{animation:shake .2s infinite}
+.dance #crab{animation:dance .7s infinite}
+
+.greet #cl,.greet #cr,.dance #cl,.dance #cr,.dance #legs{animation:wave .4s infinite}
+
+.happy #cl,.happy #cr,.celebrate #cl,.celebrate #cr,.angry #cl,.angry #cr,.wake #cl,.wake #cr{transform:translateY(-2px)}
+
+.think #cl{transform:translate(4px,3px)}
+.think #eyes{translate:0 -1px}
+.confused #crab{rotate:-10deg}
+.confused #cr{transform:translateY(-3px)}
+
+.sad #cl,.sad #cr{transform:translateY(3px)}
+.sad #crab{translate:0 6px}
+.angry #crab{animation:shake .15s 6}
+.angry .brow{display:inline}
+.sad #mouth{transform:scaleY(-1)}
+
+.sleep #crab{animation:bob 4s infinite}
+.laugh #eyes,.sleep #eyes{display:none}
+.laugh .shutE,.sleep .shutE{display:inline}
+
+.still *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}
+}
+
+@media(max-width:700px){nav{position:fixed;inset:0 auto 0 0;z-index:5;display:none;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+#app.open nav{display:flex}
+#app.shut nav{display:none}
+#app.shut.open nav{display:flex}
+}
+
+#root{height:100%}
+#happyE{display:none}
+.happy #happyE,.celebrate #happyE,.greet #happyE,.dance #happyE{display:inline}
+.happy #eyes,.celebrate #eyes,.greet #eyes,.dance #eyes{display:none}
+.attach{display:grid;place-items:center;min-width:44px;cursor:pointer;border:1px solid #3a241a;border-radius:12px}
+a{color:#ff9438}textarea{font:inherit;background:#15100d;border:1px solid #3a241a;border-radius:12px;padding:10px;min-height:110px}.out{white-space:pre-wrap;overflow-wrap:anywhere}
+.listen #cl,.listen #cr{animation:wave 1.8s infinite}.talk #mouth{animation:talk .25s infinite}@keyframes talk{50%{transform:scaleY(2.5)}}
+.card{border:1px solid #3a241a;border-radius:16px;padding:10px;background:#120d0b}section>*{flex-shrink:0}#chat>#log{flex:1 1 0}

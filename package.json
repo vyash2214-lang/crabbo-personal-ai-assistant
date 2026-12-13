@@ -1,0 +1,19 @@
+{
+ "name": "crabbo-ai",
+ "version": "1.4.0",
+ "private": true,
+ "workspaces": [
+  "backend",
+  "frontend"
+ ],
+ "engines": {
+  "node": ">=22"
+ },
+ "scripts": {
+  "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+  "build": "npm run build -w backend && npm run build -w frontend"
+ },
+ "devDependencies": {
+  "concurrently": "^9"
+ }
+}
