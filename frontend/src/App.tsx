@@ -7,6 +7,8 @@ import { Voice } from './voice/Voice';
 import { Tools } from './pages/Tools';
 import { Mail } from './mail/Mail';
 const pages = ['Chat', 'Mail', 'Voice', 'Tools', 'Personality', 'Memories', 'To-Do', 'Settings'];
+// Mail needs the local server, so it is hidden online.
+const online = !['localhost', '127.0.0.1'].includes(location.hostname);
 export default function App() {
   const [s, update] = useStore();
   const mascot = useMascot(s.sound);
@@ -16,7 +18,7 @@ export default function App() {
   return (
     <div id="app" className={`${nav} ${s.anim ? '' : 'still'}`}>
       <nav><div className="logo text-3xl">CRABBO</div><small>Your AI companion.</small>
-        {pages.map(p => <button key={p} className={p === page ? 'on' : ''} onClick={() => go(p)}>{p}</button>)}
+        {pages.filter(p => !online || p !== 'Mail').map(p => <button key={p} className={p === page ? 'on' : ''} onClick={() => go(p)}>{p}</button>)}
         <div className="mt-auto">{s.name}<small>Local build. API usage is billed by your provider.</small></div></nav>
       <main>
         <header><button aria-label="Toggle menu" onClick={() => setNav(n => n ? '' : matchMedia('(max-width:700px)').matches ? 'open' : 'shut')}>☰</button>
