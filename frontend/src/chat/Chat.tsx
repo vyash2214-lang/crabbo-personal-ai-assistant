@@ -22,13 +22,16 @@ export function Chat({ s, update, mascot, setBusy }: { s: Store; update: Update;
       setReading(false);
     }
   }
-  useEffect(() => { if (log.current) log.current.scrollTop = 1e9; }, [chat.msgs.length, live]);
+  useEffect(() => { if (log.current) log.current.scrollTop = 1e9; }, [chat.msgs.length, chat.id]);
+  useEffect(() => { const el = log.current; if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 120) el.scrollTop = 1e9; }, [live]);
   async function reply(msgs: Msg[]) {
     const id = chat.id, ctl = (stop.current = new AbortController());
     let text = '', next: Mood = 'idle', sources: Msg['sources'] = [];
     const lastImage = [...msgs].reverse().find(m => images.current.has(m.t));
     const untrusted = web || msgs.some(m => m.context || images.current.has(m.t));
-    setLive(''); setBusy(true); setError(''); act('think');
+    setLive(''); setBusy(true); setError('');
+    act('listen', 0, true); // notices the message, then starts thinking
+    const thinking = setTimeout(() => act(web ? 'curious' : 'think', 0, true), 600);
     try {
       text = await ask({ web, messages: msgs.map(m => ({ role: m.role, content: m.context ? `${m.content}\n\n${m.context}` : m.content, images: m === lastImage ? images.current.get(m.t) : undefined })), name: s.name, purpose: s.purpose, mode: s.mode, dials: s.dials, todos: s.todos, memories: s.memOn ? s.memories : [] }, ctl.signal, t => { text = t; setLive(t); }, x => { sources = x; });
       const tag = text.match(/\[\[(\w+)\]\]\s*$/)?.[1] as Mood; if (states.includes(tag)) next = tag;
@@ -38,6 +41,10 @@ export function Chat({ s, update, mascot, setBusy }: { s: Store; update: Update;
       if (clean(text)) c.msgs.push({ role: 'assistant', content: clean(text), t: Date.now(), sources });
       if (!ctl.signal.aborted && !untrusted) for (const m of text.matchAll(/\[\[todo:([^\]]+)\]\]/g)) d.todos.push({ text: m[1], done: false });
     });
+    clearTimeout(thinking);
+    if (ctl.signal.aborted) next = 'idle';
+    else if (next !== 'confused' && web) next = 'celebrate';
+    else if (next === 'idle') next = 'happy';
     setLive(null); setBusy(false); act(next, 2500, true);
   }
   function send() {
@@ -74,7 +81,7 @@ export function Chat({ s, update, mascot, setBusy }: { s: Store; update: Update;
       </div>
       {error && <small role="alert">{error}</small>}
       {!busy && chat.msgs.length > 0 && <button className="self-start" onClick={regenerate}>Regenerate</button>}
-      <Crab mood={mood} amp={s.amp} onClick={() => { setOpen(true); act((['happy','laugh','greet'] as const)[Math.random() * 3 | 0]); }} onDouble={() => act('dance', 3500)} />
+      <Crab roam mood={mood} amp={s.amp} onClick={() => { setOpen(true); act('surprised', 600); setTimeout(() => act((['happy','laugh','greet'] as const)[Math.random() * 3 | 0]), 600); }} onDouble={() => act('dance', 3500)} />
       <div className="row">
         {files.map((f, i) => <button key={i} onClick={() => setFiles(x => x.filter((_, n) => n !== i))} aria-label={`Remove ${f.name}`}>{f.image && <img src={f.image} alt="" className="inline h-8 mr-1" />}{f.name} ✕</button>)}
         {reading && <small>Reading file...</small>}

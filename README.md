@@ -46,3 +46,18 @@ Drafts are stored unencrypted in the browser, and are not synced to Gmail. No da
 
 Not included: Outlook, @crabbo.ai mailboxes (needs a domain, mail provider, SPF/DKIM/DMARC), rich text, sending attachments, signatures,
 email commands from Chat, calendar, workflows, projects, notes, daily briefing screen, notifications, new mascot animations, production deployment.
+
+## v2.1: Agent Mode
+Goal -> plan (fixed before any tool runs) -> approval for every change -> execution -> check -> report. History is in Activity Centre.
+Add a tool in frontend/src/agent/tools.ts. It runs in the browser, so runs stop if the tab closes (use Resume).
+Email tools work only when run locally. Agent Mode never sends email.
+Each plan uses one message of the daily limit; web_research and write_text steps use one each.
+Not built from the v2.1 spec: scheduled automations, Calendar, Drive, projects, notifications, briefing, usage dashboard, Kanban, database sync, new personalities.
+
+## v2.2: Accounts and cloud sync
+Setup: run supabase/migrations/001_usage.sql (skip if already run), then 002_accounts.sql. No service-role key is needed.
+Vercel: VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, and VITE_GOOGLE_LOGIN=true only once Google is configured in Supabase.
+Email: verification and reset mail to the public needs your own SMTP under Supabase Authentication settings.
+Set Authentication > URL Configuration > Site URL to your deployed address.
+Data model: profiles, plus one JSON document per user (chats, tasks, memories, preferences, agent history, drafts, under 5 MB).
+Separate tables per data type, Supabase Storage, avatars, projects, automations, pagination and GitHub login are not built.

@@ -4,7 +4,7 @@ export const modes = ['Friendly', 'Playful', 'Roast'];
 const dials = ['Friendliness', 'Humor', 'Sarcasm', 'Formality', 'Directness', 'Enthusiasm', 'Response length'];
 type P = { s: Store; update: Update };
 export function Setup({ update }: { update: Update }) {
-  const [name, setName] = useState(''), [purpose, setPurpose] = useState('Study'), [mode, setMode] = useState('Friendly');
+  const [name, setName] = useState<string>((window as any).crabboName || ''), [purpose, setPurpose] = useState('Study'), [mode, setMode] = useState('Friendly');
   return (
     <div className="m-auto p-6 grid gap-3 w-full max-w-sm">
       <img src="/sprites/crab.svg" alt="" className="w-36 mx-auto" /><h2>Meet CRABBO</h2>

@@ -107,3 +107,14 @@ small button{min-height:32px;margin-left:6px;font-size:12px}
 a{color:#ff9438}textarea{font:inherit;background:#15100d;border:1px solid #3a241a;border-radius:12px;padding:10px;min-height:110px}.out{white-space:pre-wrap;overflow-wrap:anywhere}
 .listen #cl,.listen #cr{animation:wave 1.8s infinite}.talk #mouth{animation:talk .25s infinite}@keyframes talk{50%{transform:scaleY(2.5)}}
 .card{border:1px solid #3a241a;border-radius:16px;padding:10px;background:#120d0b}section>*{flex-shrink:0}#chat>#log{flex:1 1 0}
+#stage.roam{align-self:stretch;position:relative;padding-top:14px;overflow:hidden}
+#stage.roam #pet{flex:none;will-change:transform}
+#crab #eyes{animation:none;transition:transform .35s ease-out}.blink #eyes,.blink #happyE{display:none}.blink .shutE{display:inline}
+.walking #crab,.walking #cl,.walking #cr{animation:none;translate:none;rotate:none}
+.walking .legL{animation:step .3s step-end infinite}.walking .legR{animation:step .3s step-end -.15s infinite}@keyframes step{0%{transform:none}50%{transform:translateY(-1px)}}
+.walking.hurry .legL{animation-duration:.18s}.walking.hurry .legR{animation-duration:.18s;animation-delay:-.09s}
+.snip #cl{animation:wave .35s 2}#cl.pinch,#cr.pinch{animation:wave .2s 3}
+.surprised #crab{animation:jump .45s 1}.surprised #cl,.surprised #cr{transform:translateY(-3px)}
+.curious #crab{animation:dance 2.4s infinite}.curious #cr{animation:claw 1s infinite}.curious #eyes{animation:look 1.6s infinite}@keyframes look{33%{translate:-1px 0}66%{translate:1px 0}}
+.think #cr{animation:claw 1.2s infinite}.sleep .legR{animation:step 6s steps(2) infinite}
+.m{white-space:normal}.m.u,.out{white-space:pre-wrap}.m h3{margin:.6em 0 .3em;font-size:1.05em}.m p{margin:.4em 0;white-space:pre-wrap}.m ul,.m ol{margin:.4em 0;padding-left:1.4em;list-style:revert}.m code{background:#000;padding:0 4px;border-radius:4px}.m pre{white-space:pre}

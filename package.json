@@ -1,7 +1,8 @@
 {
  "name": "crabbo-ai",
- "version": "1.4.0",
- "type": "module", "private": true,
+ "version": "2.2.0",
+ "type": "module",
+ "private": true,
  "workspaces": [
   "backend",
   "frontend"

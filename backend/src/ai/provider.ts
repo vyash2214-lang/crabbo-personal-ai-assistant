@@ -16,8 +16,9 @@ export async function* stream(messages: Msg[], signal: AbortSignal) {
     buf = lines.pop()!;
     for (const line of lines) {
       if (!line.startsWith('data:') || line.includes('[DONE]')) continue;
-      const text = JSON.parse(line.slice(5)).choices?.[0]?.delta?.content;
-      if (text) yield text as string;
+      const choice = JSON.parse(line.slice(5)).choices?.[0];
+      if (choice?.delta?.content) yield choice.delta.content as string;
+      if (choice?.finish_reason === 'length') yield '\n\n(Reply hit the model’s length limit. Ask me to continue.)';
     }
   }
 }
